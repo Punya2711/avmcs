@@ -1,0 +1,8 @@
+{
+  "name": "AVMCS — Australian Visa & Migration Consultancy Services",
+  "description": "Trusted Australian visa and migration consultancy in Sydney and Parramatta with 27 years of experience across Skilled, Family, Business, Partner, and Student pathways.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
