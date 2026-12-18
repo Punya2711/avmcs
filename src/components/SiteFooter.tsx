@@ -1,5 +1,6 @@
 import React from "react";
 import { MapPin, Phone, Plane } from "lucide-react";
+import { AVMCSLogo } from "./AVMCSLogo";
 
 interface SiteFooterProps {
   onNavigate: (page: "home" | "about" | "ielts", sectionId?: string) => void;
@@ -12,6 +13,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onOpenModal 
     ["About Us", () => onNavigate("about")],
     ["Visa", () => onNavigate("home", "visa-pathways")],
     ["IELTS", () => onNavigate("ielts")],
+    ["Media", () => { window.location.href = "/media"; }],
+    ["Photo Gallery", () => { window.location.href = "/gallery"; }],
     ["Reviews", () => onNavigate("home", "reviews")],
     ["Living in OZ", () => onOpenModal("living-in-oz")],
     ["Useful Links", () => onOpenModal("useful-links")],
@@ -20,6 +23,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onOpenModal 
   const phones = [
     ["Sydney", "0412 462 344", "0412462344"],
     ["Sydney office", "+61 2 9893 9606", "+61298939606"],
+    ["AVMCS Office", "+91 78922 84158", "+917892284158"],
+    ["AVMCS Office", "+91 87489 80053", "+918748980053"],
     ["Delhi", "+91 97739 65873", "+919773965873"],
   ];
 
@@ -34,7 +39,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onOpenModal 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-24 pb-8">
         <div className="grid gap-12 pb-14 lg:grid-cols-2">
           <div>
-            <p className="text-4xl font-extrabold tracking-tight">AVMCS</p>
+            <div className="inline-flex rounded-2xl bg-white p-4 shadow-xl"><AVMCSLogo className="h-14 w-auto" /></div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
               Australian Visa &amp; Migration Consultancy Services. Your trusted partner for
               international education, migration advice and global visa pathways.

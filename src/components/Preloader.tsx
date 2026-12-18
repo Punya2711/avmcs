@@ -42,7 +42,7 @@ export const Preloader: React.FC = () => {
       }`}
     >
       <div className="[&_button]:hidden">
-        <AVMCSLogo />
+        <AVMCSLogo className="h-24 w-auto" />
       </div>
       <p className="text-3xl font-extrabold tracking-tight text-[#0B0958]">AVMCS</p>
       <div

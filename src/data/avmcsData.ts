@@ -140,7 +140,7 @@ export const DRIFT_TAGS: { text: string; speed: number; tone: "navy" | "red" | "
 export const STACK_PATHWAYS: PathwaySlideItem[] = [
   {
     id: "gsm",
-    title: "General Skilled Migration",
+    title: "Global Study & Student Visas",
     subtitle: "Points-tested independent, state & family sponsored permanent residency",
     cardTargetId: "card-gsm",
   },
@@ -164,7 +164,7 @@ export const STACK_PATHWAYS: PathwaySlideItem[] = [
   },
   {
     id: "student",
-    title: "Global Study & Student Visas",
+    title: "General Skilled Migration",
     subtitle: "University, college, and academic pathways across Australia, UK, Canada, USA, Europe & worldwide",
     cardTargetId: "card-student",
   },
