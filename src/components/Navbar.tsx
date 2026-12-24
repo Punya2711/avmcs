@@ -39,6 +39,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       onNavigate("ielts");
       return;
     }
+    if (item.id === "media") {
+  window.location.href = "/media";
+  return;
+}
 
     if (item.id === "home") {
       onNavigate("home");
@@ -125,10 +129,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="tel:0412462344"
+              href="tel:78922 84158"
               className="hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-bold pill-btn pill-btn-red whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60000]"
             >
-              0412 462 344
+              78922 84158
             </a>
 
             <button
@@ -169,10 +173,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
             <div className="mt-3 pt-3 border-t border-[#0B0958]/10 flex items-center justify-between gap-3">
               <a
-                href="tel:0412462344"
+                href="tel:78922 84158"
                 className="w-full text-center rounded-full px-4 py-2.5 text-sm font-bold pill-btn pill-btn-red"
               >
-                Call 0412 462 344
+                Call 78922 84158
               </a>
             </div>
           </div>

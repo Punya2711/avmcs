@@ -21,11 +21,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onOpenModal 
     ["Contact", () => onNavigate("home", "contact")],
   ];
   const phones = [
-    ["Sydney", "0412 462 344", "0412462344"],
-    ["Sydney office", "+61 2 9893 9606", "+61298939606"],
     ["AVMCS Office", "+91 78922 84158", "+917892284158"],
     ["AVMCS Office", "+91 87489 80053", "+918748980053"],
-    ["Delhi", "+91 97739 65873", "+919773965873"],
+    
   ];
 
   return (
@@ -63,9 +61,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onOpenModal 
               <h3 className="text-sm font-extrabold text-[#FF5A4E]">Visit our office</h3>
               <p className="flex gap-3 text-sm leading-relaxed text-white/75">
                 <MapPin className="w-5 h-5 shrink-0 text-[#FF5A4E]" />
-                95 Wigram Street, Harris Park, Sydney NSW 2150
+                1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202
               </p>
-              <a href="tel:0412462344" className="inline-flex items-center gap-2 text-sm font-bold hover:text-[#FF5A4E]">
+              <a href="tel:78922 84158" className="inline-flex items-center gap-2 text-sm font-bold hover:text-[#FF5A4E]">
                 <Phone className="w-4 h-4" />
                 Speak with our team
               </a>

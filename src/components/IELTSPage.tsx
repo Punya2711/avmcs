@@ -1762,8 +1762,8 @@ export const IELTSPage: React.FC<IELTSPageProps> = ({ onNavigateHome }) => {
                       Enquiry Prepared ({submittedRef}):
                     </strong>{" "}
                     Thank you, {name} ({destinationCountry} · {targetTest}). Call{" "}
-                    <a href="tel:0412462344" className="font-bold underline">
-                      0412 462 344
+                    <a href="tel:78922 84158" className="font-bold underline">
+                      78922 84158
                     </a>{" "}
                     to discuss your target IELTS score and university/visa timeline with our advisors.
                   </div>
@@ -1771,7 +1771,7 @@ export const IELTSPage: React.FC<IELTSPageProps> = ({ onNavigateHome }) => {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <span className="text-xs font-medium text-[#0B0958]/60">
-                    Direct consultation line: 0412 462 344
+                    Direct consultation line: 78922 84158
                   </span>
                   <button
                     type="submit"
@@ -1802,7 +1802,7 @@ export const IELTSPage: React.FC<IELTSPageProps> = ({ onNavigateHome }) => {
                       Direct Contact
                     </p>
                     <p className="text-sm font-extrabold text-white tabular-nums">
-                      Sydney: 0412 462 344
+                      Sydney: 78922 84158
                     </p>
                     <p className="text-xs font-semibold text-white/85 tabular-nums">
                       Office: +61 2 9893 9606
@@ -1817,7 +1817,7 @@ export const IELTSPage: React.FC<IELTSPageProps> = ({ onNavigateHome }) => {
                       Harris Park Office
                     </p>
                     <p className="mt-1 text-xs font-medium text-white/85 leading-relaxed">
-                      95 Wigram Street, Harris Park, Sydney NSW 2150
+                      1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202
                     </p>
                   </div>
                 </div>

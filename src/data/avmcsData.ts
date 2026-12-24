@@ -80,6 +80,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "reviews", label: "Reviews", href: "#reviews" },
   { id: "living", label: "Living in Oz", href: "#living-in-oz", modalKey: "living-in-oz" },
   { id: "links", label: "Useful Links", href: "#useful-links", modalKey: "useful-links" },
+  { id: "media", label: "Media", href: "/media" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
@@ -290,7 +291,7 @@ export const BENTO_ITEMS: BentoItem[] = [
     id: "location",
     title: "Convenient Location",
     description:
-      "Visit us at 95 Wigram Street, Harris Park — just a few minutes' walk from Parramatta station, with offices supporting Sydney and Delhi.",
+      "Visit us at 1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202 — just a few minutes' walk from Parramatta station, with offices supporting Sydney and Delhi.",
     accent: "ice",
     spanClass: "md:col-span-1",
   },
@@ -406,7 +407,7 @@ export const SVG_TEMPLATE_PRESETS: SvgTemplatePreset[] = [
     <text x="64" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">Global Study &amp; Migration</text>
     <text x="64" y="176" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="500" fill="#EEF2FF">Skilled · Family · Partner · Student</text>
     <text x="64" y="290" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700" fill="#FF5A4E">96% Client Success Record</text>
-    <text x="64" y="330" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="500" fill="#EEF2FF">95 Wigram Street, Harris Park NSW 2150</text>
+    <text x="64" y="330" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="500" fill="#EEF2FF">1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202 NSW 2150</text>
     <text x="655" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">27</text>
     <text x="655" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#EEF2FF">YEARS</text>
   </g>

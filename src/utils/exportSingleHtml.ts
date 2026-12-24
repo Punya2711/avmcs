@@ -79,7 +79,7 @@ export function downloadSingleHtmlDraft() {
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="pill-btn pill-red" style="padding:8px 16px;font-size:12px;" href="tel:0412462344">0412 462 344</a>
+      <a class="pill-btn pill-red" style="padding:8px 16px;font-size:12px;" href="tel:78922 84158">78922 84158</a>
     </nav>
   </div>
 
@@ -131,7 +131,7 @@ export function downloadSingleHtmlDraft() {
         <div class="layer-main">
           <div>
             <h3 style="font-size:2rem;font-weight:800;margin-bottom:14px;">Call us for Global Study, Australian &amp; New Zealand Visas</h3>
-            <a href="tel:0412462344" class="pill-btn pill-red">Call 0412 462 344</a>
+            <a href="tel:78922 84158" class="pill-btn pill-red">Call 78922 84158</a>
           </div>
           <ul style="list-style:none;display:grid;gap:12px;font-weight:700;font-size:1.1rem;">
             <li>• General Skilled Migration</li>
@@ -159,7 +159,7 @@ export function downloadSingleHtmlDraft() {
         <div class="card grad-red"><h3>High Success Rate</h3><p>Expertise and meticulous attention to detail.</p></div>
         <div class="card" style="background:#fff;"><h3>Peace of Mind</h3><p>Clear guidance from consultation to grant.</p></div>
         <div class="card" style="background:#fff;"><h3>Registered Migration Advisors</h3><p>RMA Number 9683692.</p></div>
-        <div class="card" style="background:#fff;"><h3>Convenient Location</h3><p>95 Wigram Street, Harris Park, a few minutes' walk from Parramatta station.</p></div>
+        <div class="card" style="background:#fff;"><h3>Convenient Location</h3><p>1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202, a few minutes' walk from Parramatta station.</p></div>
       </div>
     </div>
   </section>
@@ -175,7 +175,7 @@ export function downloadSingleHtmlDraft() {
 
   <section id="contact" style="background:var(--ice);">
     <div class="container">
-      <form class="boarding-pass" onsubmit="event.preventDefault(); var dest=document.getElementById('destSelect').value; if(!dest){alert('Please choose a destination country.');return;} alert('Demo enquiry recorded for ' + dest + '. Call 0412 462 344 for direct assistance.');">
+      <form class="boarding-pass" onsubmit="event.preventDefault(); var dest=document.getElementById('destSelect').value; if(!dest){alert('Please choose a destination country.');return;} alert('Demo enquiry recorded for ' + dest + '. Call 78922 84158 for direct assistance.');">
         <div style="padding:36px;">
           <p style="font-size:12px;font-weight:800;color:var(--red);letter-spacing:0.08em;">AVMCS BOARDING PASS · GLOBAL STUDY &amp; MIGRATION ENQUIRY</p>
           <div class="form-grid">
@@ -207,7 +207,7 @@ export function downloadSingleHtmlDraft() {
             <h3 style="font-size:1.7rem;font-weight:800;">WORLDWIDE</h3>
           </div>
           <div>
-            <p style="font-size:13px;">Sydney: 0412 462 344</p>
+            <p style="font-size:13px;">Sydney: 78922 84158</p>
             <p style="font-size:13px;">RMA Number: 9683692</p>
           </div>
         </div>
@@ -219,9 +219,9 @@ export function downloadSingleHtmlDraft() {
     <div class="container">
       <div class="white-panel">AVMCS · Migration and Educational Consultants</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:32px 0;">
-        <div><strong>Sydney</strong><p>0412 462 344 · +61 2 9893 9606</p></div>
+        <div><strong>Sydney</strong><p>78922 84158 · +61 2 9893 9606</p></div>
         <div><strong>Delhi</strong><p>+91 97739 65873</p></div>
-        <div><strong>Office</strong><p>95 Wigram Street, Harris Park, Sydney NSW 2150 · RMA Number 9683692</p></div>
+        <div><strong>Office</strong><p>1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202 · RMA Number 9683692</p></div>
       </div>
       <div class="giant-wordmark">AVMCS</div>
     </div>

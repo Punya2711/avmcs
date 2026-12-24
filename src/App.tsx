@@ -743,11 +743,11 @@ export default function App() {
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <a
-                      href="tel:0412462344"
+                      href="tel:78922 84158"
                       className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold pill-btn pill-btn-red whitespace-nowrap"
                     >
                       <Phone className="h-4 w-4" />
-                      0412 462 344
+                      78922 84158
                     </a>
                     <button
                       type="button"
@@ -904,11 +904,11 @@ export default function App() {
               </h2>
             </div>
             <a
-              href="tel:0412462344"
+              href="tel:78922 84158"
               className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold pill-btn pill-btn-red shadow-[0_14px_32px_rgba(230,0,0,0.24)] whitespace-nowrap self-start md:self-auto"
             >
               <Phone className="h-4 w-4" />
-              Call 0412 462 344
+              Call 78922 84158
             </a>
           </div>
 
@@ -950,10 +950,10 @@ export default function App() {
                         95 Wigram St, Harris Park NSW 2150
                       </span>
                       <a
-                        href="tel:0412462344"
+                        href="tel:78922 84158"
                         className="text-[#E60000] hover:underline"
                       >
-                        Call 0412 462 344
+                        Call 78922 84158
                       </a>
                     </div>
                   )}
@@ -1196,8 +1196,8 @@ export default function App() {
                     </strong>{" "}
                     Thank you, {submittedStub.name}. Enquiry prepared for{" "}
                     <strong>{submittedStub.topic}</strong> ({submittedStub.from} → {submittedStub.to}). This form is a demo preview; call{" "}
-                    <a href="tel:0412462344" className="font-bold underline">
-                      0412 462 344
+                    <a href="tel:78922 84158" className="font-bold underline">
+                      78922 84158
                     </a>{" "}
                     to speak with our Sydney team directly.
                   </div>
@@ -1205,7 +1205,7 @@ export default function App() {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <span className="text-xs font-medium text-[#0B0958]/60">
-                    Demo enquiry form · Direct phone line: 0412 462 344
+                    Demo enquiry form · Direct phone line: 78922 84158
                   </span>
                   <button
                     type="submit"
@@ -1254,7 +1254,7 @@ export default function App() {
                       Sydney Office
                     </p>
                     <p className="mt-1 text-xs font-semibold text-[#0B0958]/80 leading-relaxed">
-                      95 Wigram Street, Harris Park, Sydney NSW 2150
+                      1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202
                     </p>
                   </div>
                 </div>

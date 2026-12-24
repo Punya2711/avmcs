@@ -1,10 +1,10 @@
+
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   Check,
   Compass,
   Globe2,
@@ -12,16 +12,15 @@ import {
   Phone,
   Plane,
   ShieldCheck,
-  Users,
 } from "lucide-react";
+
+import { DESTINATION_COUNTRIES } from "../data/avmcsData";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface AboutPageProps {
   onNavigateHome: (sectionId?: string) => void;
 }
-
-import { DESTINATION_COUNTRIES } from "../data/avmcsData";
 
 const ABOUT_WHY_ITEMS = [
   {
@@ -57,13 +56,13 @@ const ABOUT_WHY_ITEMS = [
     spanClass: "md:col-span-1",
   },
   {
-    id: "location",
-    title: "Convenient Location",
-    description:
-      "AVMCS is located in Harris Park, just a few minutes walk from Parramatta Train station.",
-    accent: "ice" as const,
-    spanClass: "md:col-span-1",
-  },
+  id: "location",
+  title: "Based in Hassan",
+  description:
+    "Visit AVMCS in Hassan, Karnataka, for professional guidance on international education, migration and visa pathways.",
+  accent: "ice" as const,
+  spanClass: "md:col-span-1",
+},
 ];
 
 const ABOUT_DESTINATIONS = [
@@ -109,7 +108,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
           clearProps: "transform",
         });
 
-        // 2. Capsule / Framed office image expands into full-width architectural banner on scroll
+        // 2. Hero image expands on scroll
         gsap.fromTo(
           ".about-hero-media",
           {
@@ -131,16 +130,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
           }
         );
 
-        // 3. Curved 1996 -> Present flight/heritage path draws itself
+        // 3. Curved heritage path animation
         const timelinePath = document.querySelector<SVGPathElement>(
           ".about-timeline-path"
         );
+
         if (timelinePath) {
           const len = timelinePath.getTotalLength();
+
           gsap.set(timelinePath, {
             strokeDasharray: len,
             strokeDashoffset: len,
           });
+
           gsap.to(timelinePath, {
             strokeDashoffset: 0,
             ease: "none",
@@ -153,7 +155,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
           });
         }
 
-        // 4. Floating destination tags converge cleanly into a horizontal row
+        // 4. Destination tags converge into a horizontal row
         const chipOffsets = isMobile
           ? [
               { x: -54, y: -96 },
@@ -169,10 +171,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
               { x: 230, y: -35 },
               { x: 0, y: -185 },
             ];
+
         gsap.utils
           .toArray<HTMLElement>(".about-dest-chip")
           .forEach((chip, idx) => {
             const offset = chipOffsets[idx % chipOffsets.length];
+
             gsap.fromTo(
               chip,
               { x: offset.x, y: offset.y, opacity: 0.9 },
@@ -191,58 +195,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
             );
           });
 
-        // 5. Tilted back layers fan subtly behind Sanjay Deshwal leadership card on scroll
-        gsap.fromTo(
-          ".sanjay-layer-red",
-          { rotate: 0, x: 0 },
-          {
-            rotate: isMobile ? -1.8 : -2.4,
-            x: isMobile ? -3 : -6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".sanjay-card-wrap",
-              start: "top 82%",
-              end: "bottom 38%",
-              scrub: 0.8,
-            },
-          }
-        );
-        gsap.fromTo(
-          ".sanjay-layer-blue",
-          { rotate: 0, x: 0 },
-          {
-            rotate: isMobile ? 1.6 : 2.2,
-            x: isMobile ? 3 : 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".sanjay-card-wrap",
-              start: "top 82%",
-              end: "bottom 38%",
-              scrub: 0.8,
-            },
-          }
-        );
-
-        // 6. Narrative chapter cards illuminate/stagger on scroll
-        gsap.utils
-          .toArray<HTMLElement>(".story-chapter")
-          .forEach((chapter, idx) => {
-            gsap.from(chapter, {
-              opacity: 0,
-              x: idx % 2 === 0 ? (isMobile ? 16 : 32) : isMobile ? -14 : -24,
-              y: isMobile ? 18 : 22,
-              duration: 0.7,
-              ease: "power3.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: chapter,
-                start: "top 88%",
-                once: true,
-              },
-            });
-          });
-
-        // 7. Drifting clouds on Testimonial section
+        // 5. Drifting clouds on testimonial section
         gsap.to(".about-cloud-slow", {
           x: isMobile ? 34 : 64,
           ease: "none",
@@ -253,6 +206,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
             scrub: 1,
           },
         });
+
         gsap.to(".about-cloud-fast", {
           x: isMobile ? -38 : -72,
           ease: "none",
@@ -264,7 +218,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
           },
         });
 
-        // 8. Footer airplane fly-across (matches Home page)
+        // 6. Footer airplane fly-across
         gsap.fromTo(
           ".footer-plane",
           { xPercent: -25, y: 20, opacity: 0.4 },
@@ -282,7 +236,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
           }
         );
 
-        // 9. Fade-and-rise reveals + stat count-up
+        // 7. Fade-and-rise reveals
         gsap.utils.toArray<HTMLElement>(".about-rise").forEach((el) => {
           gsap.from(el, {
             opacity: 0,
@@ -297,32 +251,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
             },
           });
         });
-
-        gsap.utils.toArray<HTMLElement>(".about-count").forEach((el) => {
-          const target = Number(el.dataset.target || 0);
-          const suffix = el.dataset.suffix || "";
-          const counter = { val: 0 };
-          gsap.to(counter, {
-            val: target,
-            duration: 1.35,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-              once: true,
-            },
-            onUpdate: () => {
-              el.textContent = `${Math.round(counter.val)}${suffix}`;
-            },
-          });
-        });
       };
 
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () =>
-        setupAboutAnimations(false)
+      mm.add(
+        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        () => setupAboutAnimations(false)
       );
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () =>
-        setupAboutAnimations(true)
+
+      mm.add(
+        "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        () => setupAboutAnimations(true)
       );
     }, pageRef);
 
@@ -332,18 +270,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
   const handleGetInTouchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+
     if (!destinationCountry) {
       setFormError("Please choose a destination country from the list.");
       return;
     }
+
     if (!name.trim() || !phone.trim() || !email.trim() || !message.trim()) {
       setFormError("Please fill in your name, phone, email, and message.");
       return;
     }
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setFormError("Please enter a valid email address.");
       return;
     }
+
     setSubmittedRef(`AV-${Math.floor(100000 + Math.random() * 900000)}`);
   };
 
@@ -365,23 +307,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
 
           <div className="mx-auto max-w-4xl text-center">
             <p className="about-hero-stagger text-xs sm:text-sm font-bold tracking-wider uppercase text-[#E60000] mb-4">
-              Established in 1996 · Sydney · Parramatta · Delhi
+              Established in 1996 · Hassan, Karnataka
             </p>
+
             <h1 className="about-hero-stagger text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#0B0958] leading-[1.08]">
               About Australian Visa &amp; Migration Consultancy Services
             </h1>
+
             <p className="about-hero-stagger mt-6 mx-auto max-w-3xl text-base sm:text-xl font-medium text-[#0B0958]/80 leading-relaxed">
-              Australian Visa &amp; Migration Consultancy Services specialises in temporary and permanent residency visa applications onshore and offshore for Australia, New Zealand and Canada.
+              Australian Visa &amp; Migration Consultancy Services specialises
+              in temporary and permanent residency visa applications onshore
+              and offshore for Australia, New Zealand and Canada.
             </p>
 
             <div className="about-hero-stagger mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <a
-                href="tel:0412462344"
+                href="tel:78922 84158"
                 className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold pill-btn pill-btn-red shadow-[0_12px_28px_rgba(230,0,0,0.2)] whitespace-nowrap"
               >
                 <Phone className="h-4 w-4" />
-                Call 0412 462 344
+                Call 78922 84158
               </a>
+
               <button
                 type="button"
                 onClick={() => {
@@ -437,7 +384,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                     </p>
                   </div>
                 )}
+
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0958]/70 via-[#0B0958]/15 to-transparent pointer-events-none" />
+
                 <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-3 text-white pointer-events-none">
                   <span className="text-xs sm:text-sm font-bold tracking-wide">
                     Established 1996 · 27th Year of Migration Practice
@@ -449,7 +398,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
               </div>
             </div>
 
-            {/* Converging Destination & Heritage Chips */}
+            {/* Destination & Heritage Chips */}
             <div className="relative z-20 mt-8 flex flex-wrap items-center justify-center gap-3">
               {ABOUT_DESTINATIONS.map((label) => (
                 <span
@@ -467,117 +416,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
         </div>
       </section>
 
-      {/* 2. LEADERSHIP & STORY (SANJAY DESHWAL + STACKED LAYER MOTIF) */}
-      <section className="py-16 sm:py-24 bg-white overflow-x-clip">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Sticky Stacked Leadership Card */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="sanjay-card-wrap relative">
-                <div
-                  aria-hidden="true"
-                  className="sanjay-layer-red absolute inset-0 rounded-[24px] bg-gradient-to-br from-[#E60000] to-[#FF5A4E] opacity-95"
-                />
-                <div
-                  aria-hidden="true"
-                  className="sanjay-layer-blue absolute inset-0 rounded-[24px] bg-gradient-to-br from-[#2430A8] to-[#4A58E8] opacity-90"
-                />
-
-                <div className="relative rounded-[24px] bg-gradient-to-br from-[#0B0958] via-[#0F126E] to-[#2430A8] p-8 sm:p-10 text-white shadow-[0_28px_70px_rgba(11,9,88,0.28)]">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#FF5A4E]">
-                    Principal Leadership
-                  </p>
-                  <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">
-                    Sanjay Deshwal
-                  </h2>
-                  <p className="mt-2 text-sm font-semibold text-white/80">
-                    Registered Migration Advisor · RMA 9683692
-                  </p>
-
-                  <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-white/15">
-                    <div>
-                      <div
-                        className="about-count text-3xl font-extrabold tabular-nums"
-                        data-target="1996"
-                        data-suffix=""
-                      >
-                        1996
-                      </div>
-                      <p className="mt-1 text-xs text-white/75">
-                        Year Established
-                      </p>
-                    </div>
-                    <div>
-                      <div
-                        className="about-count text-3xl font-extrabold tabular-nums"
-                        data-target="27"
-                        data-suffix="th Yr"
-                      >
-                        27th Yr
-                      </div>
-                      <p className="mt-1 text-xs text-white/75">
-                        Migration Practice
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 rounded-2xl bg-white/10 p-4 border border-white/10 text-sm font-semibold text-white/95 leading-relaxed">
-                    “At Australian Visa &amp; Migration Consultancy Services, you are in safe hands all the way.”
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Narrative Chapters */}
-            <div className="lg:col-span-7 space-y-6">
-              <article className="story-chapter rounded-[24px] bg-[#EEF2FF]/60 border border-[#0B0958]/10 p-8 sm:p-10">
-                <div className="flex items-center gap-3 text-[#E60000] mb-4">
-                  <Globe2 className="h-5 w-5" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    01. Established in 1996
-                  </span>
-                </div>
-                <p className="text-lg sm:text-xl font-bold text-[#0B0958] leading-relaxed">
-                  Established in 1996, Australian Visa &amp; Migration Consultancy Services has successfully assisted thousands of individuals and families to achieve their goal and obtain permanent Residency or temporary visas in Australia, NZ and Canada.
-                </p>
-              </article>
-
-              <article className="story-chapter rounded-[24px] bg-white border border-[#0B0958]/10 shadow-[0_18px_45px_rgba(11,9,88,0.07)] p-8 sm:p-10">
-                <div className="flex items-center gap-3 text-[#2430A8] mb-4">
-                  <Users className="h-5 w-5" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    02. Experienced Leadership &amp; Dedicated Team
-                  </span>
-                </div>
-                <p className="text-base sm:text-lg font-medium text-[#0B0958]/85 leading-relaxed">
-                  Australian Visa &amp; Migration Consultancy Services is headed by{" "}
-                  <strong className="font-extrabold text-[#0B0958]">
-                    Sanjay Deshwal
-                  </strong>
-                  , an experienced professional who is always up to speed with the ever-changing immigration laws in Australia. Sanjay has a dedicated team of young professionals working on applications, many of them ex students who have got their PR Visa through Australian Visa &amp; Migration Consultancy Services.
-                </p>
-              </article>
-
-              <article className="story-chapter rounded-[24px] bg-[#FFF0F0]/75 border border-[#E60000]/15 p-8 sm:p-10">
-                <div className="flex items-center gap-3 text-[#E60000] mb-4">
-                  <Award className="h-5 w-5" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    03. Built on Trust &amp; Referrals
-                  </span>
-                </div>
-                <p className="text-base sm:text-lg font-medium text-[#0B0958]/85 leading-relaxed">
-                  We believe word-of-mouth to be our best publicity and an overwhelming majority of our business comes through referrals.
-                </p>
-                <p className="mt-4 text-lg sm:text-xl font-extrabold text-[#0B0958]">
-                  At Australian Visa &amp; Migration Consultancy Services, you are in safe hands all the way.
-                </p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHY US / WHY YOU SHOULD WORK WITH AVMCS */}
+      {/* 2. WHY US / WHY YOU SHOULD WORK WITH AVMCS */}
       <section className="py-16 sm:py-24 bg-[#EEF2FF]/45">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="about-rise flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -591,11 +430,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
             </div>
 
             <a
-              href="tel:0412462344"
+              href="tel:78922 84158"
               className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold pill-btn pill-btn-red shadow-[0_12px_28px_rgba(230,0,0,0.2)] whitespace-nowrap self-start md:self-auto"
             >
               <Phone className="h-4 w-4" />
-              For more information Call 0412 462 344
+              For more information Call 78922 84158
             </a>
           </div>
 
@@ -619,6 +458,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                     <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                       {item.title}
                     </h3>
+
                     <p
                       className={`mt-3 text-sm sm:text-base leading-relaxed ${
                         item.accent === "navy" || item.accent === "red"
@@ -634,13 +474,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                     <div className="mt-6 pt-4 border-t border-[#0B0958]/10 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#0B0958]">
                       <span className="inline-flex items-center gap-1.5">
                         <MapPin className="h-4 w-4 text-[#E60000]" />
-                        95 Wigram Street, Harris Park
+                        1st Floor, Sri Ranga Arcade, Tanvi-Trisha Circle, Ring Rd, near Vishnu Udupi Hotel, Jaya Nagar, Hassan, Karnataka 573202
                       </span>
                       <a
-                        href="tel:0412462344"
+                        href="tel:78922 84158"
                         className="text-[#E60000] hover:underline"
                       >
-                        0412 462 344
+                        78922 84158
                       </a>
                     </div>
                   )}
@@ -658,7 +498,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
         </div>
       </section>
 
-      {/* 4. TESTIMONIALS ON SKY GRADIENT WITH DRIFTING CLOUDS */}
+      {/* 3. TESTIMONIALS ON SKY GRADIENT WITH DRIFTING CLOUDS */}
       <section
         id="about-reviews"
         className="relative py-20 sm:py-28 bg-gradient-to-b from-[#DCE8FF] via-[#EEF2FF] to-white overflow-hidden"
@@ -671,6 +511,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
         >
           <path d="M84 95h192c24 0 44-18 44-41 0-21-16-38-37-40-9-20-30-34-54-34-28 0-52 19-59 45-6-3-13-5-21-5-24 0-43 19-43 43 0 2 0 4 .4 6C91 71 84 82 84 95z" />
         </svg>
+
         <svg
           aria-hidden="true"
           viewBox="0 0 360 120"
@@ -685,9 +526,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
             <p className="text-xs font-bold uppercase tracking-wider text-[#E60000] mb-5">
               Testimonials
             </p>
+
             <blockquote className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0B0958] leading-[1.45]">
-              “Thank you very much!! We got the news we were waiting for the last 3 years. We know that you also underwent a lot of difficulties and we are sorry for that. Warm Regards to you and all your team members”
+              “Thank you very much!! We got the news we were waiting for the
+              last 3 years. We know that you also underwent a lot of
+              difficulties and we are sorry for that. Warm Regards to you and
+              all your team members”
             </blockquote>
+
             <p className="mt-7 text-base font-extrabold text-[#E60000]">
               Seema Varghese
             </p>
@@ -695,7 +541,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
         </div>
       </section>
 
-      {/* 5. GET IN TOUCH (BOARDING PASS STYLED FORM) */}
+      {/* 4. GET IN TOUCH */}
       <section id="about-contact" className="py-16 sm:py-24 bg-[#EEF2FF]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="about-rise mb-10 text-center">
@@ -715,6 +561,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                   AVMCS Consultation Desk
                 </span>
               </div>
+
               <div className="flex items-center gap-3 text-xs font-bold tracking-wider uppercase">
                 <Compass className="h-4 w-4 text-[#FF5A4E]" />
                 <span>Australia · New Zealand · Canada</span>
@@ -725,7 +572,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
               <form
                 onSubmit={handleGetInTouchSubmit}
                 noValidate
-                className="lg:col-span-8 p-6 sm:p-10 space-y-5"
+                className="lg:col-span-12 p-6 sm:p-10 space-y-5"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -745,6 +592,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                       className="w-full rounded-xl border border-[#0B0958]/15 bg-[#EEF2FF]/35 px-4 py-3 text-sm font-medium text-[#0B0958] focus:border-[#0B0958] focus:bg-white focus:outline-none"
                     />
                   </div>
+
                   <div>
                     <label
                       htmlFor="about-phone"
@@ -758,7 +606,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="0412 XXX XXX"
+                      placeholder="789XX XXXXX"
                       className="w-full rounded-xl border border-[#0B0958]/15 bg-[#EEF2FF]/35 px-4 py-3 text-sm font-medium text-[#0B0958] focus:border-[#0B0958] focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -782,6 +630,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                       className="w-full rounded-xl border border-[#0B0958]/15 bg-[#EEF2FF]/35 px-4 py-3 text-sm font-medium text-[#0B0958] focus:border-[#0B0958] focus:bg-white focus:outline-none"
                     />
                   </div>
+
                   <div>
                     <label
                       htmlFor="about-country"
@@ -840,9 +689,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                     <strong className="text-[#E60000]">
                       Enquiry Prepared ({submittedRef}):
                     </strong>{" "}
-                    Thank you, {name} ({destinationCountry}). For immediate consultation with Sanjay Deshwal and our team, call{" "}
-                    <a href="tel:0412462344" className="font-bold underline">
-                      0412 462 344
+                    Thank you, {name} ({destinationCountry}). For immediate
+                    consultation with our team, call{" "}
+                    <a href="tel:78922 84158" className="font-bold underline">
+                      78922 84158
                     </a>
                     .
                   </div>
@@ -850,8 +700,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <span className="text-xs font-medium text-[#0B0958]/60">
-                    For more information call 0412 462 344
+                    For more information call 78922 84158
                   </span>
+
                   <button
                     type="submit"
                     className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold pill-btn pill-btn-red shadow-[0_12px_28px_rgba(230,0,0,0.22)] whitespace-nowrap"
@@ -861,48 +712,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
                   </button>
                 </div>
               </form>
-
-              <div className="lg:col-span-4 bg-[#EEF2FF]/65 border-t lg:border-t-0 lg:border-l-2 border-dashed border-[#0B0958]/20 p-6 sm:p-10 flex flex-col justify-between">
-                <div className="space-y-5">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0958]/55">
-                      Principal Advisor
-                    </p>
-                    <p className="mt-1 text-lg font-extrabold text-[#0B0958]">
-                      Sanjay Deshwal
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-[#0B0958]/10">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0958]/55">
-                      Sydney &amp; Delhi
-                    </p>
-                    <p className="mt-1 text-xs font-bold text-[#0B0958] tabular-nums">
-                      0412 462 344 · +61 2 9893 9606
-                    </p>
-                    <p className="mt-1 text-xs font-bold text-[#0B0958] tabular-nums">
-                      Delhi: +91 97739 65873
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-[#0B0958]/10">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0958]/55">
-                      Harris Park Office
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-[#0B0958]/80 leading-relaxed">
-                      95 Wigram Street Harris Park, Sydney NSW 2150
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-[#0B0958]/10">
-                  <div
-                    aria-hidden="true"
-                    className="h-10 w-full rounded bg-[repeating-linear-gradient(90deg,#0B0958_0px,#0B0958_3px,transparent_3px,transparent_6px,#0B0958_6px,#0B0958_7px,transparent_7px,transparent_11px)] opacity-85"
-                  />
-                  <p className="mt-2 text-[11px] font-mono tabular-nums text-[#0B0958]/60 text-center">
-                    RMA-9683692 · EST-1996
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>

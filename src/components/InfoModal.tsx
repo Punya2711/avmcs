@@ -94,10 +94,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0B0958]/10">
           <a
-            href="tel:0412462344"
+            href="tel:78922 84158"
             className="text-sm font-bold text-[#0B0958] hover:text-[#E60000] transition-colors"
           >
-            Call Sydney Desk: 0412 462 344
+            Call Sydney Desk: 78922 84158
           </a>
           <div className="flex items-center gap-3">
             <button

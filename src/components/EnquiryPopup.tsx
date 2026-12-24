@@ -4,7 +4,7 @@ import { AVMCSLogo } from "./AVMCSLogo";
 import { DESTINATION_COUNTRIES } from "../data/avmcsData";
 
 const OFFICE_NUMBERS = [
-  ["+91 78922 84158", "+917892284158"],
+  ["+78922 84158", "+917892284158"],
   ["+91 87489 80053", "+918748980053"],
 ];
 const DONE_KEY = "avmcs-enquiry-done";
